@@ -2,6 +2,12 @@ spring:
   application:
     name: backend
 
+  datasource:
+    url: jdbc:postgresql://localhost:5332/database
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
 server:
   servlet:
     context-path: /api
