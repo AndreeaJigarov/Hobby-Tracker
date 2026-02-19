@@ -1,4 +1,4 @@
-rootProject.name = 'student-skeleton-project'
+rootProject.name = 'Hobby-tracker'
 
 include 'backend'
 include 'frontend'
