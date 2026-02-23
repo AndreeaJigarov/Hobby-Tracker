@@ -2,6 +2,9 @@ package cloudflight.integra.backend.hub.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+import java.util.UUID;
+
 @Entity
 @Table(name= "hubs")
 public class Hub {
@@ -10,15 +13,18 @@ public class Hub {
     private Long id;
     private String name;
     private String description;
-    private int memberCount;
+    private String icon;
+
+    @OneToMany(mappedBy = "hub", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<HubMembership> memberships;
 
     public Hub() {}
 
-    public Hub(Long id, String name, String description, int memberCount) {
+    public Hub(Long id, String name, String description, String icon) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.memberCount = memberCount;
+        this.icon = icon;
     }
 
     public Long getId() { return id; }
@@ -27,6 +33,6 @@ public class Hub {
     public void setName(String name) { this.name = name; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-    public int getMemberCount() { return memberCount; }
-    public void setMemberCount(int memberCount) { this.memberCount = memberCount; }
+    public String getIcon() { return icon; }
+    public void setIcon(String icon) { this.icon = icon; }
 }
