@@ -12,6 +12,15 @@ public class Hub {
     private String description;
     private int memberCount;
 
+    public Hub() {}
+
+    public Hub(Long id, String name, String description, int memberCount) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.memberCount = memberCount;
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getName() { return name; }
