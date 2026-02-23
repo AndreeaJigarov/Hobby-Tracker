@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "hub_memberships" ,uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "hub_id"}))
+@Table(name = "hub_memberships", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "hub_id"}))
 public class HubMembership {
 
     @Id
@@ -21,6 +21,4 @@ public class HubMembership {
     private Hub hub;
 
     private LocalDateTime joinedAt;
-
-
 }

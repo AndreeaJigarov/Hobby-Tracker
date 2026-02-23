@@ -13,4 +13,6 @@ public class HubController {
         this.hubService = hubService;
         this.hubMapper = hubMapper;
     }
+
+
 }
