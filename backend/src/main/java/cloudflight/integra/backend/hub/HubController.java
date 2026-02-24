@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/api/hubs")
+@RequestMapping("/hubs")
 public class HubController {
     private final HubService hubService;
     private final HubMapper hubMapper;
