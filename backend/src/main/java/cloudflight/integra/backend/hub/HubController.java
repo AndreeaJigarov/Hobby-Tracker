@@ -1,6 +1,7 @@
 package cloudflight.integra.backend.hub;
 
 import cloudflight.integra.backend.hub.model.HubDto;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,26 +26,30 @@ public class HubController {
     }
 
     @GetMapping("/{id}")
-    public HubDto getById(@PathVariable Long id) {
-        return this.hubService.getById(id)
-            .map(this.hubMapper::toDto)
-            .orElse(null);
+    public ResponseEntity<HubDto> getById(@PathVariable Long id) {
+        return hubService.getById(id)
+            .map(hubMapper::toDto)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public HubDto create(@RequestBody HubDto dto) {
-        return this.hubMapper.toDto(this.hubService.create(this.hubMapper.toEntity(dto)));
+    public ResponseEntity<HubDto> create(@RequestBody HubDto dto) {
+        HubDto created = hubMapper.toDto(hubService.create(hubMapper.toEntity(dto)));
+        return ResponseEntity.ok(created);
     }
 
     @PutMapping("/{id}")
-    public HubDto update(@PathVariable Long id, @RequestBody HubDto dto) {
-        return this.hubService.update(id, this.hubMapper.toEntity(dto))
-            .map(this.hubMapper::toDto)
-            .orElse(null);
+    public ResponseEntity<HubDto> update(@PathVariable Long id, @RequestBody HubDto dto) {
+        return hubService.update(id, hubMapper.toEntity(dto))
+            .map(hubMapper::toDto)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        this.hubService.delete(id);
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        boolean deleted = hubService.delete(id);
+        return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 }

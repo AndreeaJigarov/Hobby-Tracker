@@ -27,14 +27,17 @@ public class HubService {
     }
 
      public Hub create(Hub hub) {
+        hub.setId(null);
         return this.hubRepository.save(hub);
      }
 
      public Optional<Hub> update(Long id, Hub hub) {
          return this.hubRepository.findById(id)
              .map(existing -> {
-                 hub.setId(id);
-                 return this.hubRepository.save(hub);
+                 existing.setName(hub.getName());
+                 existing.setDescription(hub.getDescription());
+                 existing.setIcon(hub.getIcon());
+                 return hubRepository.save(existing);
              });
      }
 

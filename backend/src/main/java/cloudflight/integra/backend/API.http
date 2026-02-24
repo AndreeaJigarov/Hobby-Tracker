@@ -1,0 +1,24 @@
+POST http://localhost:8080/api/hubs
+Content-Type: application/json
+
+{
+    "name": "SportClub",
+    "description": "hello",
+    "icon": "trophy"
+}
+###
+GET http://localhost:8080/api/hubs
+###
+GET http://localhost:8080/api/hubs/1
+###
+PUT http://localhost:8080/api/hubs/1
+Content-Type: application/json
+
+{
+    "name": "SportClub Updated",
+    "description": "updated description",
+    "icon": "football"
+}
+
+###
+DELETE http://localhost:8080/api/hubs/1
