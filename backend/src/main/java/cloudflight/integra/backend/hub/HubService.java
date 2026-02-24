@@ -2,11 +2,13 @@ package cloudflight.integra.backend.hub;
 
 import cloudflight.integra.backend.hub.model.Hub;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@Transactional
 public class HubService {
     private final HubRepository hubRepository;
 
@@ -14,10 +16,12 @@ public class HubService {
         this.hubRepository = hubRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<Hub> getAll() {
         return this.hubRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     public Optional<Hub> getById(Long id) {
         return this.hubRepository.findById(id);
     }
@@ -27,18 +31,19 @@ public class HubService {
      }
 
      public Optional<Hub> update(Long id, Hub hub) {
-        if (this.hubRepository.findById(id).isPresent()) {
-            hub.setId(id);
-            return Optional.of(this.hubRepository.save(hub));
-        }
-        return Optional.empty();
+         return this.hubRepository.findById(id)
+             .map(existing -> {
+                 hub.setId(id);
+                 return this.hubRepository.save(hub);
+             });
      }
 
      public boolean delete(Long id) {
-        if (this.hubRepository.findById(id).isPresent()) {
-            this.hubRepository.deleteById(id);
-            return true;
-        }
-        return false;
+         return this.hubRepository.findById(id)
+             .map(existing -> {
+                 this.hubRepository.deleteById(id);
+                 return true;
+             })
+             .orElse(false);
      }
 }
