@@ -26,27 +26,27 @@ public class HubService {
         return this.hubRepository.findById(id);
     }
 
-     public Hub create(Hub hub) {
+    public Hub create(Hub hub) {
         hub.setId(null);
         return this.hubRepository.save(hub);
-     }
+    }
 
-     public Optional<Hub> update(Long id, Hub hub) {
-         return this.hubRepository.findById(id)
-             .map(existing -> {
-                 existing.setName(hub.getName());
-                 existing.setDescription(hub.getDescription());
-                 existing.setIcon(hub.getIcon());
-                 return hubRepository.save(existing);
-             });
-     }
+    public Optional<Hub> update(Long id, Hub hub) {
+        return this.hubRepository.findById(id)
+            .map(existing -> {
+                existing.setName(hub.getName());
+                existing.setDescription(hub.getDescription());
+                existing.setIcon(hub.getIcon());
+                return hubRepository.save(existing);
+            });
+    }
 
-     public boolean delete(Long id) {
-         return this.hubRepository.findById(id)
-             .map(existing -> {
-                 this.hubRepository.deleteById(id);
-                 return true;
-             })
-             .orElse(false);
-     }
+    public boolean delete(Long id) {
+        return this.hubRepository.findById(id)
+            .map(existing -> {
+                this.hubRepository.deleteById(id);
+                return true;
+            })
+            .orElse(false);
+    }
 }
