@@ -30,3 +30,11 @@ logging:
 server:
   servlet:
     context-path: /api
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    operations-sorter: alpha

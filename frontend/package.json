@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "generate:api": "openapi-generator-cli generate -i http://localhost:8080/api/v3/api-docs.yaml -g typescript-angular -o ./src/app/api --additional-properties=ngVersion=20,defaultResponseType=json"
   },
   "prettier": {
     "printWidth": 100,
@@ -40,6 +41,7 @@
     "@angular/compiler-cli": "^21.1.0",
     "@angular/localize": "^21.1.2",
     "@tailwindcss/postcss": "^4.1.12",
+    "@openapitools/openapi-generator-cli": "^2.23.1",
     "jsdom": "^27.1.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.1.12",
