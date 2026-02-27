@@ -22,8 +22,9 @@ public class HubService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Hub> getById(Long id) {
-        return this.hubRepository.findById(id);
+    public Hub getById(Long id) {
+        return this.hubRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Hub with id " + id + " not found."));
     }
 
     public Hub create(Hub hub) {
@@ -31,22 +32,18 @@ public class HubService {
         return this.hubRepository.save(hub);
     }
 
-    public Optional<Hub> update(Long id, Hub hub) {
-        return this.hubRepository.findById(id)
-            .map(existing -> {
-                existing.setName(hub.getName());
-                existing.setDescription(hub.getDescription());
-                existing.setIcon(hub.getIcon());
-                return hubRepository.save(existing);
-            });
+    public Hub update(Long id, Hub hub) {
+        Hub existing = this.hubRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Hub with id " + id + " not found."));
+        existing.setName(hub.getName());
+        existing.setDescription(hub.getDescription());
+        existing.setIcon(hub.getIcon());
+        return this.hubRepository.save(existing);
     }
 
-    public boolean delete(Long id) {
-        return this.hubRepository.findById(id)
-            .map(existing -> {
-                this.hubRepository.deleteById(id);
-                return true;
-            })
-            .orElse(false);
+    public void delete(Long id) {
+        Hub existing = this.hubRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Hub with id " + id + " not found."));
+        this.hubRepository.delete(existing);
     }
 }

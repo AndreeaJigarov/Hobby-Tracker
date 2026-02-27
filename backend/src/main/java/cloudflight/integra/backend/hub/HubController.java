@@ -26,30 +26,22 @@ public class HubController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<HubDto> getById(@PathVariable Long id) {
-        return hubService.getById(id)
-            .map(hubMapper::toDto)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+    public HubDto getById(@PathVariable Long id) {
+        return this.hubMapper.toDto(this.hubService.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<HubDto> create(@RequestBody HubDto dto) {
-        HubDto created = hubMapper.toDto(hubService.create(hubMapper.toEntity(dto)));
-        return ResponseEntity.ok(created);
+    public HubDto create(@RequestBody HubDto dto) {
+        return this.hubMapper.toDto(this.hubService.create(this.hubMapper.toEntity(dto)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<HubDto> update(@PathVariable Long id, @RequestBody HubDto dto) {
-        return hubService.update(id, hubMapper.toEntity(dto))
-            .map(hubMapper::toDto)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+    public HubDto update(@PathVariable Long id, @RequestBody HubDto dto) {
+        return this.hubMapper.toDto(this.hubService.update(id, this.hubMapper.toEntity(dto)));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        boolean deleted = hubService.delete(id);
-        return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+    public void delete(@PathVariable Long id) {
+        this.hubService.delete(id);
     }
 }
