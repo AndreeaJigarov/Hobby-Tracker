@@ -1,3 +1,52 @@
+### ============================================
+### 1. valid registration
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "SecurePassword123",
+    "email": "test@example.com"
+}
+
+### ===========================================
+### 2. valid login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "SecurePassword123"
+}
+
+### ===========================================
+### 3. access protected endpoint with token
+### after Authorization: Bearer, use the token received from the login response from 2. ^(previous test case)
+GET http://localhost:8080/api/protected/info
+Authorization: Bearer //token from login response
+### ===========================================
+### 4. invalid login wrong password
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "wrongpassword"
+}
+
+### ===========================================
+### 5. non existent user
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "nonexistentuser",
+    "password": "anypassword"
+}
+
+###============================================
+### final test case: login/create user
+
 POST http://localhost:8080/api/hubs
 Content-Type: application/json
 
