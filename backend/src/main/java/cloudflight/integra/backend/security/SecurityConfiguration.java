@@ -28,7 +28,8 @@ public class SecurityConfiguration {
     private static final String[] WHITE_LIST_URL = {
         "/auth/**",  // toate endpoint-urile din auth sunt publice (register, login)
         "/test/**",  // endpoint-ul de test este public
-        "/error"// endpoint-ul pentru error pentru debugging
+        "/error",// endpoint-ul pentru error pentru debugging
+        "/v3/api-docs/**", // endpoint-urile pentru OpenAPI
     };
 
 
