@@ -1,0 +1,67 @@
+<div class="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-6">
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="w-full max-w-md bg-white p-10 rounded-3xl shadow-xl flex flex-col gap-8">
+
+    <div class="flex flex-col items-center gap-2 text-center">
+      <img src="/hobbytracker-logo.png" alt="HobbyTracker Logo" class="w-[300px] h-auto mb-6 mx-auto">
+      <h1 class="text-3xl font-black text-emerald-600 tracking-widest uppercase">Hobby Tracker</h1>
+      <h2 class="text-xl font-medium text-slate-500">Create an account</h2>
+    </div>
+
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-semibold text-slate-600 ml-1">Username</label>
+        <input
+          pInputText type="text"
+          formControlName="username"
+          placeholder="e.g. johndoe"
+          class="w-full p-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all" />
+        <small *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched" class="text-red-500 text-xs ml-1 italic">
+          * Username is required.
+        </small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-semibold text-slate-600 ml-1">Email</label>
+        <input
+          pInputText type="email"
+          formControlName="email"
+          placeholder="your@email.com"
+          class="w-full p-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all" />
+
+        <small *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="text-red-500 text-xs ml-1 italic">
+          * Please enter a valid email address.
+        </small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-semibold text-slate-600 ml-1">Password</label>
+        <p-password
+          formControlName="password"
+          placeholder="Min. 6 characters"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full p-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all">
+        </p-password>
+
+        <small *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="text-red-500 text-xs ml-1 italic">
+          * Password must be at least 6 characters.
+        </small>
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <p-button
+        label="Create account"
+        type="submit"
+        [disabled]="registerForm.invalid"
+        styleClass="w-full py-4 rounded-full bg-emerald-500 border-none text-white font-bold text-lg shadow-lg shadow-emerald-200 hover:bg-emerald-600 active:scale-95 transition-all">
+      </p-button>
+    </div>
+
+    <p class="text-center text-slate-400 text-sm">
+      Already have an account?
+      <a routerLink="/login" class="text-emerald-500 font-bold cursor-pointer hover:underline ml-1">Sign in here</a>
+    </p>
+
+  </form>
+</div>
