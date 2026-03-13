@@ -1,0 +1,29 @@
+package cloudflight.integra.backend.task;
+
+import cloudflight.integra.backend.task.model.Task;
+import cloudflight.integra.backend.task.model.TaskDto;
+import cloudflight.integra.backend.task.model.TaskStatus;
+import org.springframework.stereotype.Component;
+
+@Component
+public class TaskMapper {
+
+    public TaskDto toDto(Task task) {
+        return new TaskDto(
+            task.getId(),
+            task.getTitle(),
+            task.getDescription(),
+            task.getCategory(),
+            task.getStatus()
+        );
+    }
+
+    public Task toEntity(TaskDto dto) {
+        Task task = new Task();
+        task.setTitle(dto.title());
+        task.setDescription(dto.description());
+        task.setCategory(dto.category());
+        task.setStatus(dto.status() != null ? dto.status() : TaskStatus.TODO);
+        return task;
+    }
+}
