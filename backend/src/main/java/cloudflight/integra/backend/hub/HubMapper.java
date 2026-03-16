@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class HubMapper {
     public HubDto toDto(Hub hub) {
-        return new HubDto(hub.getId(), hub.getName(), hub.getDescription(), hub.getIcon());
+        return new HubDto(hub.getId(), hub.getName(), hub.getDescription(), hub.getIcon(), hub.getMemberships().size());
     }
 
     public Hub toEntity(HubDto hubDto) {

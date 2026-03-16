@@ -35,4 +35,5 @@ public class Hub {
     public void setDescription(String description) { this.description = description; }
     public String getIcon() { return icon; }
     public void setIcon(String icon) { this.icon = icon; }
+    public List<HubMembership> getMemberships() { return this.memberships; }
 }
