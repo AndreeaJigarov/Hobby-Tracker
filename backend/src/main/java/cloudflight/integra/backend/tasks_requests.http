@@ -19,13 +19,13 @@ Content-Type: application/json
 
 ### 3 GET tasks (folosind token-ul)
 GET http://localhost:8080/api/tasks
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzMzMjU3NjcsImV4cCI6MTc3MzQxMjE2N30.Kn51neMMWwFbWQ-jl1tWLQosFPQZaydVXJBc_CZd_IU
+Authorization: Bearer <token>
 
 
 ### 4 POST task (folosind token-ul)
 POST http://localhost:8080/api/tasks
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzMzMjU3NjcsImV4cCI6MTc3MzQxMjE2N30.Kn51neMMWwFbWQ-jl1tWLQosFPQZaydVXJBc_CZd_IU
+Authorization: Bearer <token>
 
 {
     "title": "Test task",

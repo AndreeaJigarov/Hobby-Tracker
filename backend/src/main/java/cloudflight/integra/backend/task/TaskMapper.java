@@ -2,9 +2,8 @@ package cloudflight.integra.backend.task;
 
 import cloudflight.integra.backend.task.model.Task;
 import cloudflight.integra.backend.task.model.TaskDto;
-import cloudflight.integra.backend.task.model.TaskStatus;
 import org.springframework.stereotype.Component;
-
+import cloudflight.integra.backend.task.model.TaskStatus;
 @Component
 public class TaskMapper {
 

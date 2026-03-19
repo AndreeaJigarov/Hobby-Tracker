@@ -1,6 +1,8 @@
 package cloudflight.integra.backend.task.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 @Entity
 @Table(name = "tasks")
@@ -18,9 +20,9 @@ public class Task {
     @Column(nullable = false)
     private String category;
 
-    // Mapam enum-ul Java TaskStatus la un string în DB.
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
+    @Column(nullable = false, columnDefinition = "task_status")
     private TaskStatus status;
 
     public Task() {}

@@ -1,13 +1,15 @@
 package cloudflight.integra.backend.task;
 
 import cloudflight.integra.backend.task.model.TaskDto;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+//task should produce a json value
 @RestController
-@RequestMapping("/tasks")
+@RequestMapping(value = "/tasks", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TaskController {
 
     private final TaskService taskService;
@@ -32,5 +34,12 @@ public class TaskController {
             taskService.create(taskMapper.toEntity(dto))
         );
     }
-}
 
+    // update task by using id
+    @PutMapping("/{id}")
+    public TaskDto update(@PathVariable Long id, @RequestBody TaskDto dto) {
+        return taskMapper.toDto(
+            taskService.update(id, taskMapper.toEntity(dto))
+        );
+    }
+}

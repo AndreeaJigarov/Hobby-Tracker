@@ -24,7 +24,9 @@ public class TaskService {
 
     public Task create(Task task) {
         task.setId(null);
-        task.setStatus(TaskStatus.TODO);
+        if (task.getStatus() == null) {
+            task.setStatus(TaskStatus.TODO);
+        }
         return taskRepository.save(task);
     }
 
@@ -32,5 +34,17 @@ public class TaskService {
     public Task getById(Long id) {
         return taskRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Task with id " + id + " not found."));
+    }
+
+    // update existing task
+    public Task update(Long id, Task taskUpdate) {
+        // get existing task by id
+        Task existing = getById(id);
+
+        // update fields if they are not null, otherwise keep existing values
+        TaskStatus status = taskUpdate.getStatus() != null ? taskUpdate.getStatus() : existing.getStatus();
+        existing.setStatus(status);
+
+        return taskRepository.save(existing);
     }
 }

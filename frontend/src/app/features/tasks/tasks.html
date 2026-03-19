@@ -1,0 +1,73 @@
+<div class="tasks-container">
+  <h1>Tasks</h1>
+
+  <div class="create-task-form">
+    <h2>Create New Task</h2>
+    <form [formGroup]="taskForm" (ngSubmit)="onCreateTask()">
+      <div class="form-field">
+        <label for="title">Title</label>
+        <input pInputText id="title" formControlName="title" placeholder="Enter task title" />
+        @if (taskForm.controls.title.invalid && taskForm.controls.title.touched) {
+          <small class="error">Title is required</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="description">Description</label>
+        <textarea pTextarea id="description" formControlName="description" placeholder="Enter task description" rows="3"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="category">Category</label>
+        <input pInputText id="category" formControlName="category" placeholder="Enter category" />
+        @if (taskForm.controls.category.invalid && taskForm.controls.category.touched) {
+          <small class="error">Category is required</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status" class="status-select">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+
+      <button pButton type="submit" label="Create Task" [disabled]="taskForm.invalid || taskStore.isLoading()"></button>
+    </form>
+  </div>
+
+  <div class="tasks-board">
+    <h2>Your Tasks</h2>
+
+    <div class="board-columns">
+      @for (col of statusOptions; track col.value) {
+        <div class="board-column">
+          <h3 class="column-header" [class]="'column-header-' + col.value.toLowerCase()">{{ col.label }}</h3>
+          <div class="column-cards">
+            @for (task of taskStore.tasks(); track task.id) {
+              @if (task.status === col.value) {
+                <div class="task-card">
+                  <h4 class="task-title">{{ task.title }}</h4>
+                  <p class="task-description">{{ task.description }}</p>
+                  <span class="task-category">{{ task.category }}</span>
+
+                  <label class="task-status-label" [for]="'task-status-' + task.id">Status</label>
+                  <select
+                    class="status-select"
+                    [id]="'task-status-' + task.id"
+                    (change)="onTaskStatusChange(task, $event)">
+                    @for (option of statusOptions; track option.value) {
+                      <option [value]="option.value" [selected]="option.value === (task.status || 'TODO')">{{ option.label }}</option>
+                    }
+                  </select>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
