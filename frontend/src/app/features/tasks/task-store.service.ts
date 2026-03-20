@@ -71,7 +71,7 @@ export class TaskStoreService {
     );
 
     // update task status in backend
-    this.taskControllerService
+    this.taskControllerService // TODO: add a new updateStatus method and only send the new status instead of the whole object
       .update(task.id, {...task, status: nextStatus} as TaskDto)
       .subscribe({ // on success, update task in UI with any additional changes from backend
         next: (updatedTask: TaskDto) => {
