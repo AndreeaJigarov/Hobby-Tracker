@@ -1,6 +1,7 @@
 import {inject, Injectable, signal} from '@angular/core';
 
 import {TaskControllerService, TaskDto} from '../../api';
+import {Tasks} from './tasks';
 
 @Injectable({providedIn: 'root'})
 export class TaskStoreService {
@@ -66,12 +67,12 @@ export class TaskStoreService {
     // update task status in UI
     this.tasks.update(current =>
       //check error
-      current.map(t => (t.id === task.id ? {...t, status: nextStatus} : t))
+      current.map(t => (t.id === task.id ? {...t, status: nextStatus} as TaskDto : t))
     );
 
     // update task status in backend
     this.taskControllerService
-      .update(task.id, {...task, status: nextStatus})
+      .update(task.id, {...task, status: nextStatus} as TaskDto)
       .subscribe({ // on success, update task in UI with any additional changes from backend
         next: (updatedTask: TaskDto) => {
           this.tasks.update(current =>
