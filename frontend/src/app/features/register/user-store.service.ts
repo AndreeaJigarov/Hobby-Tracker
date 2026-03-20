@@ -1,7 +1,7 @@
 import {inject, Injectable, signal} from '@angular/core';
 
 
-import {AuthControllerService, RegisterRequest, RegisterResponse} from '../../api';
+import {AuthControllerService, LoginRequest, LoginResponse, RegisterRequest, RegisterResponse} from '../../api';
 import {Router} from '@angular/router';
 
 
@@ -25,6 +25,23 @@ export class UserStore{
       error: (err) => {
         console.error('Registration failed', err);
         this.isLoading.set(false);
+      }
+    });
+  }
+
+  loginUser(userData: LoginRequest): void {
+    this.isLoading.set(true);
+    this.authController.login(userData).subscribe({
+      next: (response: LoginResponse) => {
+        if (response.token) {
+          localStorage.setItem('token', response.token);
+        }
+        this.isLoading.set(false);
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.isLoading.set(false);
+        console.error('Login failed', err);
       }
     });
   }

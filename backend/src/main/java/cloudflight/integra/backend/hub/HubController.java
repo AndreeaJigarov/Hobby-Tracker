@@ -19,7 +19,7 @@ public class HubController {
     }
 
     @GetMapping
-    public List<HubDto> getAll() {
+    public List<HubDto> getAllHubs() {
         return this.hubService.getAll().stream()
             .map(this.hubMapper::toDto)
             .collect(Collectors.toList());

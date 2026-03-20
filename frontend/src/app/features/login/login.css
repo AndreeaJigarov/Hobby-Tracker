@@ -1,0 +1,55 @@
+
+:host ::ng-deep .p-password,
+:host ::ng-deep .p-password input,
+:host ::ng-deep .p-inputtext {
+  width: 100%;
+}
+
+
+:host ::ng-deep .p-inputtext:enabled:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+  outline: 0 none;
+}
+
+
+:host ::ng-deep .p-password-toggle-mask-icon {
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  font-size: 1.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+
+input, button, a, :host ::ng-deep .p-password-toggle-mask-icon {
+  transition: all 0.2s ease-in-out;
+}
+
+
+:host ::ng-deep .p-inputtext {
+  padding: 0.75rem 1rem !important;
+  font-family: inherit;
+}
+
+
+:host ::ng-deep .p-button:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(30%);
+  pointer-events: none;
+}
+
+
+:host ::ng-deep .p-inputtext.ng-invalid.ng-touched,
+:host ::ng-deep .p-password.ng-invalid.ng-touched input {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+small {
+  display: block;
+  margin-top: 0.25rem;
+  line-height: 1;
+}

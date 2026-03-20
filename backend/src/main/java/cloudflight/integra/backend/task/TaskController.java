@@ -21,7 +21,7 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskDto> getAll() {
+    public List<TaskDto> getAllTasks() {
         return taskService.getAll()
             .stream()
             .map(taskMapper::toDto)

@@ -14,7 +14,7 @@ export class TaskStoreService {
   loadTasks(): void {
     this.isLoading.set(true);
 
-    this.taskControllerService.getAll().subscribe({
+    this.taskControllerService.getAllTasks().subscribe({
       next: (tasks: TaskDto[] | any) => {
         // ensure we always store an array
         const safeTasks = Array.isArray(tasks) ? tasks : [];
@@ -65,6 +65,7 @@ export class TaskStoreService {
 
     // update task status in UI
     this.tasks.update(current =>
+      //check error
       current.map(t => (t.id === task.id ? {...t, status: nextStatus} : t))
     );
 

@@ -16,7 +16,7 @@ export class HubStore {
   loadHubs(): void {
     this.isLoading.set(true);
 
-    this.hubController.getAll().subscribe({
+    this.hubController.getAllHubs().subscribe({
       next: (data) => {
         this.hubs.set(data);
         this.filteredHubs.set(data);
