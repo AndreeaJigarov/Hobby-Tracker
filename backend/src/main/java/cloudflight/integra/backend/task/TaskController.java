@@ -1,6 +1,7 @@
 package cloudflight.integra.backend.task;
 
 import cloudflight.integra.backend.task.model.TaskDto;
+import cloudflight.integra.backend.task.model.TaskStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,5 +42,17 @@ public class TaskController {
         return taskMapper.toDto(
             taskService.update(id, taskMapper.toEntity(dto))
         );
+    }
+
+    @PatchMapping("/{id}/status")
+    public TaskDto updateStatus(@PathVariable Long id, @RequestBody TaskStatus newStatus) {
+        return taskMapper.toDto(
+            taskService.updateStatus(id, newStatus)
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        taskService.delete(id);
     }
 }

@@ -36,15 +36,35 @@ public class TaskService {
             .orElseThrow(() -> new RuntimeException("Task with id " + id + " not found."));
     }
 
-    // update existing task
     public Task update(Long id, Task taskUpdate) {
-        // get existing task by id
         Task existing = getById(id);
 
-        // update fields if they are not null, otherwise keep existing values
-        TaskStatus status = taskUpdate.getStatus() != null ? taskUpdate.getStatus() : existing.getStatus();
-        existing.setStatus(status);
+        // nu permitem editarea daca e DONE
+        if (TaskStatus.DONE.equals(existing.getStatus())) {
+            throw new IllegalStateException("Tasks marked as DONE cannot be edited.");
+        }
+
+        existing.setTitle(taskUpdate.getTitle());
+        existing.setDescription(taskUpdate.getDescription());
+        existing.setCategory(taskUpdate.getCategory());
 
         return taskRepository.save(existing);
+    }
+
+    public Task updateStatus(Long id, TaskStatus newStatus) {
+        Task existing = getById(id);
+        existing.setStatus(newStatus);
+        return taskRepository.save(existing);
+    }
+
+    public void delete(Long id) {
+        Task existing = getById(id);
+
+        // nu permitem stergerea daca e DONE
+        if (TaskStatus.DONE.equals(existing.getStatus())) {
+            throw new IllegalStateException("Tasks marked as DONE cannot be deleted.");
+        }
+
+        taskRepository.delete(existing);
     }
 }
