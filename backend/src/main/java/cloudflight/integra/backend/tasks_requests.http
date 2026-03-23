@@ -32,3 +32,54 @@ Authorization: Bearer <token>
     "description": "Task creat din IntelliJ",
     "category": "Personal"
 }
+
+### 5 POST task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+{
+"title": "Titlu",
+"description": "Descriere",
+"category": "Work",
+"status": "TODO"
+}
+
+### 6 verificam daca putem edita task-ul
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+{
+"title": "Titlu Nou",
+"description": "Descriere actualizata",
+"category": "Personal",
+"status": "TODO"
+}
+
+### 7 GET tasks
+GET http://localhost:8080/api/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+### 8 modificam statusul task-ului in DONE
+PATCH http://localhost:8080/api/tasks/1/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+"DONE"
+
+### 9 POST task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+{
+    "title": "Titlu",
+    "description": "Descriere",
+    "category": "Work",
+    "status": "TODO"
+}
+
+### 10 DELETE task
+DELETE http://localhost:8080/api/tasks/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
