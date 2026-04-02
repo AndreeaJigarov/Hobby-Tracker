@@ -37,7 +37,7 @@ export class UserStore{
           localStorage.setItem('token', response.token);
         }
         this.isLoading.set(false);
-        this.router.navigate(['/']);
+        this.router.navigate(['/discovery']);
       },
       error: (err) => {
         this.isLoading.set(false);
