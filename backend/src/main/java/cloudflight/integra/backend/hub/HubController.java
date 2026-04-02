@@ -1,7 +1,10 @@
 package cloudflight.integra.backend.hub;
 
 import cloudflight.integra.backend.hub.model.HubDto;
-import org.springframework.http.ResponseEntity;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,12 +21,21 @@ public class HubController {
         this.hubMapper = hubMapper;
     }
 
-    @GetMapping
-    public List<HubDto> getAllHubs() {
-        return this.hubService.getAll().stream()
-            .map(this.hubMapper::toDto)
-            .collect(Collectors.toList());
+    @GetMapping(params = "!searchTerm")
+    public Page<HubDto> getAll(@ParameterObject Pageable pageable) {
+        return this.hubService.getAllFiltered(null, pageable).map(this.hubMapper::toDto);
     }
+
+    @GetMapping(params = "searchTerm")
+    public Page<HubDto> getAllFiltered(
+        @RequestParam String searchTerm,
+        @ParameterObject Pageable pageable
+    ) {
+
+        return this.hubService.getAllFiltered(searchTerm, pageable)
+            .map(this.hubMapper::toDto);
+    }
+
 
     @GetMapping("/{id}")
     public HubDto getById(@PathVariable Long id) {

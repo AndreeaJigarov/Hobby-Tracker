@@ -1,11 +1,12 @@
 package cloudflight.integra.backend.hub;
 
 import cloudflight.integra.backend.hub.model.Hub;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional
@@ -19,6 +20,14 @@ public class HubService {
     @Transactional(readOnly = true)
     public List<Hub> getAll() {
         return this.hubRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Page<Hub> getAllFiltered(String searchTerm, Pageable pageable) {
+        if (searchTerm != null && !searchTerm.isBlank()) {
+            return this.hubRepository.findByNameContainingIgnoreCase(searchTerm, pageable);
+        }
+        return this.hubRepository.findAll(pageable);
     }
 
     @Transactional(readOnly = true)
