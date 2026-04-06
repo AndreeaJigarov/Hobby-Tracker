@@ -9,6 +9,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface HubRepository extends JpaRepository<Hub, Long> {
     // Finds hubs where the name contains the search string (case-insensitive)
     Page<Hub> findByNameContainingIgnoreCase(String name, Pageable pageable);
-
-
 }

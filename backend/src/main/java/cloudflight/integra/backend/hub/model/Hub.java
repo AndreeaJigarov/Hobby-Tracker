@@ -1,6 +1,6 @@
 package cloudflight.integra.backend.hub.model;
 
-import cloudflight.integra.backend.hub_membership.HubMembership;
+import cloudflight.integra.backend.hub_membership.model.HubMembership;
 import jakarta.persistence.*;
 
 import java.util.List;
