@@ -80,4 +80,24 @@ class TaskServiceTest {
         assertEquals("Titlu Nou", result.getTitle());
         verify(taskRepository, times(1)).save(any(Task.class));
     }
+
+    @Test
+    void updateStatus_ShouldThrowException_WhenTaskIsDone() {
+
+        Long taskId = 1L;
+        Task existingTask = new Task();
+        existingTask.setId(taskId);
+        existingTask.setStatus(TaskStatus.DONE);
+
+
+        when(taskRepository.findById(taskId)).thenReturn(Optional.of(existingTask));
+
+
+        assertThrows(IllegalStateException.class, () -> {
+            taskService.updateStatus(taskId, TaskStatus.TODO);
+        });
+
+
+        verify(taskRepository, never()).save(any());
+    }
 }

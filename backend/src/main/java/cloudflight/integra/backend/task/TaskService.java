@@ -38,33 +38,46 @@ public class TaskService {
 
     public Task update(Long id, Task taskUpdate) {
         Task existing = getById(id);
+        ensureTaskIsNotDone(existing);
 
-        // nu permitem editarea daca e DONE
-        if (TaskStatus.DONE.equals(existing.getStatus())) {
-            throw new IllegalStateException("Tasks marked as DONE cannot be edited.");
+        // Verificăm fiecare câmp: dacă e null în update, păstrăm ce aveam deja (existing)
+        if (taskUpdate.getTitle() != null) {
+            existing.setTitle(taskUpdate.getTitle());
         }
 
-        existing.setTitle(taskUpdate.getTitle());
-        existing.setDescription(taskUpdate.getDescription());
-        existing.setCategory(taskUpdate.getCategory());
+        if (taskUpdate.getDescription() != null) {
+            existing.setDescription(taskUpdate.getDescription());
+        }
+
+        if (taskUpdate.getCategory() != null) {
+            existing.setCategory(taskUpdate.getCategory());
+        }
+
+        // Dacă metoda update permite și schimbarea statusului, aplicăm aceeași logică:
+        if (taskUpdate.getStatus() != null) {
+            existing.setStatus(taskUpdate.getStatus());
+        }
 
         return taskRepository.save(existing);
     }
 
     public Task updateStatus(Long id, TaskStatus newStatus) {
         Task existing = getById(id);
+        ensureTaskIsNotDone(existing);
         existing.setStatus(newStatus);
         return taskRepository.save(existing);
     }
 
     public void delete(Long id) {
         Task existing = getById(id);
-
-        // nu permitem stergerea daca e DONE
-        if (TaskStatus.DONE.equals(existing.getStatus())) {
-            throw new IllegalStateException("Tasks marked as DONE cannot be deleted.");
-        }
+        ensureTaskIsNotDone(existing);
 
         taskRepository.delete(existing);
+    }
+
+    private void ensureTaskIsNotDone(Task task) {
+        if (TaskStatus.DONE.equals(task.getStatus())) {
+            throw new IllegalStateException("Tasks marked as DONE cannot be modified.");
+        }
     }
 }
