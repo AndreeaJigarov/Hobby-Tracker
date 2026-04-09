@@ -42,9 +42,27 @@ public class TaskService {
         Task existing = getById(id);
 
         // update fields if they are not null, otherwise keep existing values
-        TaskStatus status = taskUpdate.getStatus() != null ? taskUpdate.getStatus() : existing.getStatus();
-        existing.setStatus(status);
+        if (taskUpdate.getTitle() != null) {
+            existing.setTitle(taskUpdate.getTitle());
+        }
+        if (taskUpdate.getDescription() != null) {
+            existing.setDescription(taskUpdate.getDescription());
+        }
+        if (taskUpdate.getCategory() != null) {
+            existing.setCategory(taskUpdate.getCategory());
+        }
+        if (taskUpdate.getStatus() != null) {
+            existing.setStatus(taskUpdate.getStatus());
+        }
 
         return taskRepository.save(existing);
+    }
+
+    //  delete function
+    public void delete(Long id) {
+        if (!taskRepository.existsById(id)) {
+            throw new RuntimeException("Task with id " + id + " not found.");
+        }
+        taskRepository.deleteById(id);
     }
 }

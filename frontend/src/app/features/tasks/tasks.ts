@@ -18,6 +18,8 @@ import {TaskDto} from '../../api';
 
 export class Tasks implements OnInit {
   taskStore = inject(TaskStoreService);
+  // editing task field to hold the task being edited. initialized to null when no task is being edited
+  editingTask: TaskDto | null = null;
 
   // form group for creating a new task with validation rules
   taskForm = new FormGroup({
@@ -25,6 +27,13 @@ export class Tasks implements OnInit {
     description: new FormControl('', {nonNullable: true}),
     category: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
     status: new FormControl('TODO', {nonNullable: true, validators: [Validators.required]}),
+  });
+
+  // form group for editing an already existing task
+  editTaskForm = new FormGroup({
+    title: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    description: new FormControl('', {nonNullable: true}),
+    category: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
   });
 
   // options for the status select dropdown
@@ -53,4 +62,65 @@ export class Tasks implements OnInit {
     const selected = (event.target as HTMLSelectElement).value;
     this.taskStore.updateTaskStatus(task, selected);
   }
+
+  // function that is called upon pressing the edit button for a task, it sets the respective fields in the popup with current task info
+  onEditTask(task: TaskDto): void {
+    if (task.status === 'DONE') {
+      return; // shouldn't be called for DONE as you cant edit completed tasks
+    }
+
+    this.editingTask = task;
+
+    this.editTaskForm.setValue({
+      title: task.title ?? '', // set to '' if task.title is null
+      description: task.description ?? '',
+      category: task.category ?? '',
+    });
+  }
+
+  // function to revert changes and close edit popup
+  onCancelEdit(): void {
+    this.editingTask = null;
+    this.editTaskForm.reset();
+  }
+
+  // function that modifies task upon submitting the edit form and updates it in the store, then closes the edit popup
+  onSaveEdit(): void {
+    if (!this.editingTask || this.editTaskForm.invalid) {
+      return;
+    }
+
+    const {title, description, category} = this.editTaskForm.getRawValue();
+
+    // build updated task
+    const updatedTask: TaskDto = {
+      ...this.editingTask,
+      title,
+      description,
+      category,
+    } as TaskDto;
+
+    this.taskStore.editTask(updatedTask);
+
+    // close popup
+    this.editingTask = null;
+    this.editTaskForm.reset();
+  }
+
+  // function to delete task
+  onDeleteTask(task: TaskDto): void {
+    if (!task.id || task.status === 'DONE') {
+      return; // can't delete null tasks or completed tasks
+    }
+
+    // pop up to verify
+    const confirmed = window.confirm(`Are you sure you want to delete task "${task.title}"?`);
+    if (!confirmed) {
+      return; // on cancel
+    }
+
+    //delete
+    this.taskStore.deleteTask(task.id);
+  }
+
 }

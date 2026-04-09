@@ -1,7 +1,6 @@
 import {inject, Injectable, signal} from '@angular/core';
 
 import {TaskControllerService, TaskDto} from '../../api';
-import {Tasks} from './tasks';
 
 @Injectable({providedIn: 'root'})
 export class TaskStoreService {
@@ -22,8 +21,8 @@ export class TaskStoreService {
         this.tasks.set(safeTasks);
         this.isLoading.set(false);
       },
-      error: (err: any) => {
-        console.error('Error loading tasks:', err);
+      error: (error: any) => {
+        console.error('Error loading tasks:', error);
         this.isLoading.set(false);
       }
     });
@@ -46,8 +45,8 @@ export class TaskStoreService {
         //reload tasks from backend
         this.loadTasks();
       },
-      error: (err: any) => {
-        console.error('Error creating task:', err);
+      error: (error: any) => {
+        console.error('Error creating task:', error);
         this.isLoading.set(false);
       }
     });
@@ -55,7 +54,7 @@ export class TaskStoreService {
 
 
   // update task status in UI and update to backend
-  updateTaskStatus(task: TaskDto, nextStatus: string): void {
+  updateTaskStatus(task: TaskDto, nextStatus: any): void {
     // if task has no id or status is already the same as nextStatus, do nothing
     if (!task.id || task.status === nextStatus) {
       return;
@@ -64,26 +63,78 @@ export class TaskStoreService {
     // store previous status to revert in case of error
     const previousStatus = task.status;
 
+    // build updated task
+    const updatedTask: TaskDto = {...task, status: nextStatus} as TaskDto;
+
     // update task status in UI
     this.tasks.update(current =>
-      //check error
-      current.map(t => (t.id === task.id ? {...t, status: nextStatus} as TaskDto : t))
+      current.map(eachTask => (eachTask.id === task.id ? updatedTask : eachTask))
     );
 
-    // update task status in backend
-    this.taskControllerService // TODO: add a new updateStatus method and only send the new status instead of the whole object
-      .update(task.id, {...task, status: nextStatus} as TaskDto)
-      .subscribe({ // on success, update task in UI with any additional changes from backend
-        next: (updatedTask: TaskDto) => {
-          this.tasks.update(current =>
-            current.map(t => (t.id === task.id ? {...t, ...updatedTask} : t)) // merge any additional changes from backend, not just status
-          );
+    // update task status in backend using the general update endpoint
+    this.taskControllerService
+      .update(task.id, updatedTask)
+      .subscribe({
+        next: (backendTask: TaskDto) => {
+
         },
-        error: (err: any) => { // on error, revert task status in UI and log error
-          console.error('Error updating task status:', err);
+        error: (error: any) => {
+          console.error('Error updating task status:', error);
+          // on error, revert task status in UI
           this.tasks.update(current =>
-            current.map(t => (t.id === task.id ? {...t, status: previousStatus} : t))
+            current.map(eachTask => (eachTask.id === task.id ? {...eachTask, status: previousStatus} : eachTask))
           );
+        }
+      });
+  }
+
+
+  // delete task by id
+  deleteTask(id: number): void {
+    // capture previous state for rollback
+    const previous = this.tasks();
+
+    // UI update for more responsive feel (optimistic update)
+    this.tasks.update(current => current.filter(task => task.id !== id));
+
+    this.taskControllerService._delete(id).subscribe({
+      next: () => {
+        console.log('Task deleted on backend');
+      },
+      error: (error: any) => {
+        console.error('Error deleting task:', error);
+        // rollback on error
+        this.tasks.set(previous);
+      }
+    });
+  }
+
+
+  // update basic task fields (title, description, category)
+  editTask(updatedTask: TaskDto): void {
+    // if there is no id for the task we cant update it
+    if (!updatedTask.id) {
+      return;
+    }
+
+    // capture previous state for rollback
+    const previous = this.tasks();
+
+    // UI update for more responsive feel (optimistic update)
+    this.tasks.update(current =>
+      current.map(task => (task.id === updatedTask.id ? updatedTask : task))
+    );
+
+    this.taskControllerService
+      .update(updatedTask.id, updatedTask)
+      .subscribe({
+        next: (backendTask: TaskDto) => {
+          console.log('Task updated on backend');
+        },
+        error: error => {
+          console.error('Error editing task:', error);
+          // rollback on error
+          this.tasks.set(previous);
         }
       });
   }

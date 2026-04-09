@@ -57,11 +57,34 @@
                   <select
                     class="status-select"
                     [id]="'task-status-' + task.id"
-                    (change)="onTaskStatusChange(task, $event)">
+                    (change)="onTaskStatusChange(task, $event)"
+                    [disabled]="task.status === 'DONE'">
                     @for (option of statusOptions; track option.value) {
                       <option [value]="option.value" [selected]="option.value === (task.status || 'TODO')">{{ option.label }}</option>
                     }
                   </select>
+
+                  <div class="task-actions">
+                    <!-- Edit button only enabled when NOT DONE -->
+                    <button
+                      pButton
+                      type="button"
+                      label="Edit"
+                      class="p-button-text"
+                      (click)="onEditTask(task)"
+                      [disabled]="task.status === 'DONE'">
+                    </button>
+
+                    <!-- Delete button only enabled when NOT DONE -->
+                    <button
+                      pButton
+                      type="button"
+                      label="Delete"
+                      class="p-button-danger p-button-text"
+                      (click)="onDeleteTask(task)"
+                      [disabled]="task.status === 'DONE'">
+                    </button>
+                  </div>
                 </div>
               }
             }
@@ -71,3 +94,71 @@
     </div>
   </div>
 </div>
+
+
+
+@if (editingTask) {
+  <div class="edit-modal-backdrop">
+    <div
+      class="edit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-task-title">
+      <h3 id="edit-task-title">Edit Task</h3>
+
+      <form [formGroup]="editTaskForm" (ngSubmit)="onSaveEdit()">
+        <div class="form-field">
+          <label for="edit-title">Title</label>
+          <input
+            pInputText
+            id="edit-title"
+            formControlName="title"
+            placeholder="Enter task title" />
+          @if (editTaskForm.controls.title.invalid && editTaskForm.controls.title.touched) {
+            <small class="error">Title is required</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="edit-description">Description</label>
+          <textarea
+            pTextarea
+            id="edit-description"
+            formControlName="description"
+            placeholder="Enter task description"
+            rows="3">
+          </textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-category">Category</label>
+          <input
+            pInputText
+            id="edit-category"
+            formControlName="category"
+            placeholder="Enter category" />
+          @if (editTaskForm.controls.category.invalid && editTaskForm.controls.category.touched) {
+            <small class="error">Category is required</small>
+          }
+        </div>
+
+        <div class="edit-actions">
+          <button
+            pButton
+            type="button"
+            label="Cancel"
+            class="p-button-text"
+            (click)="onCancelEdit()">
+          </button>
+
+          <button
+            pButton
+            type="submit"
+            label="Save"
+            [disabled]="editTaskForm.invalid || taskStore.isLoading()">
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

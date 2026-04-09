@@ -42,4 +42,10 @@ public class TaskController {
             taskService.update(id, taskMapper.toEntity(dto))
         );
     }
+
+    // added delete function with deletemapping endpoint
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        taskService.delete(id);
+    }
 }
