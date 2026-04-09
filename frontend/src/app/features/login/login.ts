@@ -17,8 +17,6 @@ import {LoginRequest} from '../../api';
 })
 export class Login {
   private formBuilder = inject(FormBuilder);
-
-
   public userStore = inject(UserStore);
 
   loginForm = this.formBuilder.group({
