@@ -2,6 +2,7 @@ package cloudflight.integra.backend.hub.model;
 
 import cloudflight.integra.backend.hub_membership.model.HubMembership;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Formula;
 
 import java.util.List;
 
@@ -17,6 +18,9 @@ public class Hub {
 
     @OneToMany(mappedBy = "hub", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<HubMembership> memberships;
+
+    @Formula("(SELECT COUNT(*) FROM hub_memberships hm WHERE hm.hub_id = id)")
+    private long memberCount;
 
     public Hub() {}
 
@@ -36,4 +40,7 @@ public class Hub {
     public String getIcon() { return icon; }
     public void setIcon(String icon) { this.icon = icon; }
     public List<HubMembership> getMemberships() { return this.memberships; }
+    public long getMemberCount() {
+        return memberCount;
+    }
 }

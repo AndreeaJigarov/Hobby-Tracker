@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { HubStore } from './hub-store.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-discovery',
@@ -19,6 +20,7 @@ import { HubStore } from './hub-store.service';
 })
 export class Discovery implements OnInit {
   protected hubStore = inject(HubStore);
+  private router = inject(Router);
 
   searchControl = new FormControl('');
 
@@ -28,6 +30,13 @@ export class Discovery implements OnInit {
 
   ngOnInit(): void {
     this.hubStore.loadHubs();
+  }
+
+  navigateToHub(id: number | undefined): void {
+    if (id) {
+      this.router.navigate(['/hubs' ], { queryParams: { id } });
+      console.log('Navigam catre hub-ul:', id);
+    }
   }
 
   onSearch(): void {

@@ -23,7 +23,7 @@ Content-Type: application/json
 ### 3. access protected endpoint with token
 ### after Authorization: Bearer, use the token received from the login response from 2. ^(previous test case)
 GET http://localhost:8080/api/protected/info
-Authorization: Bearer //token from login response
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzUzMzA0ODEsImV4cCI6MTc3NTQxNjg4MX0.zF79EGJjxRuY-s_Gbr6DWUWYJrMVtzgZaojDQtj7a_8 //token from login response
 ### ===========================================
 ### 4. invalid login wrong password
 POST http://localhost:8080/api/auth/login
@@ -49,6 +49,7 @@ Content-Type: application/json
 
 POST http://localhost:8080/api/hubs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzUzMzA0ODEsImV4cCI6MTc3NTQxNjg4MX0.zF79EGJjxRuY-s_Gbr6DWUWYJrMVtzgZaojDQtj7a_8 //token from login response
 
 {
     "name": "SportClub",

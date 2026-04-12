@@ -13,11 +13,11 @@ public class HubMembershipMapper {
         this.hubMapper = hubMapper;
     }
 
-    public HubMembershipDto toDto(HubMembership hubMembership, Long currentUserId) {
+    public HubMembershipDto toDto(HubMembership hubMembership) {
         return new HubMembershipDto(
             hubMembership.getId(),
             hubMembership.getUserId(),
-            this.hubMapper.toDto(hubMembership.getHub(), currentUserId),
+            this.hubMapper.toDto(hubMembership.getHub()),
             hubMembership.getJoinedAt()
         );
     }
