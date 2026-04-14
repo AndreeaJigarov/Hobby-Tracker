@@ -4,6 +4,8 @@ import {Login} from './features/login/login';
 import {Discovery} from './features/discovery/discovery';
 import {Tasks} from './features/tasks/tasks';
 
+import { authGuard } from './features/auth/auth.guard';
+
 export const routes: Routes = [
   {
     path: '',
@@ -19,6 +21,7 @@ export const routes: Routes = [
   },
   {
     path: 'tasks',
+    canActivate: [authGuard],
     component: Tasks,
   },
   {
