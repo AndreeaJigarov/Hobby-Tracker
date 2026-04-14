@@ -95,12 +95,12 @@
       }
 
       @if (!hubStore.isLoading() && hubStore.filteredHubs().length === 0 && !hubStore.errorMessage()) {
-        <p class="text-slate-400 text-sm text-center italic py-8">No hubs found.</p>
+        <p class="text-slate-400 text-sm text-center italic py-8">No results found.</p>
       }
 
       <div class="flex flex-col gap-4">
         @for (hub of hubStore.filteredHubs(); track hub.id) {
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6
+          <div  (click)="navigateToHub(hub.id)"  (keydown.enter)="navigateToHub(hub.id)"  (keydown.space)="navigateToHub(hub.id)"  role="button"  tabindex="0"  class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6
             flex items-center justify-between gap-4
             hover:border-emerald-400 hover:shadow-emerald-100
             transition-all duration-200 cursor-pointer">

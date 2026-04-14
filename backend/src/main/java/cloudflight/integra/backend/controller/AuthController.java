@@ -4,9 +4,15 @@ import cloudflight.integra.backend.models.User;
 import cloudflight.integra.backend.security.CustomUserDetails;
 import cloudflight.integra.backend.security.JwtUtils;
 import cloudflight.integra.backend.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -20,7 +26,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping(
+    value = "/auth",
+    consumes = MediaType.APPLICATION_JSON_VALUE,
+    produces = MediaType.APPLICATION_JSON_VALUE
+)
 @RequiredArgsConstructor
 public class AuthController {
 
@@ -29,7 +39,16 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
 
 
-    @PostMapping("/register")
+    @Operation(summary = "Register a new user")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Registration successful",
+            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = RegisterResponse.class))),
+        @ApiResponse(responseCode = "400", description = "Invalid registration data")
+    })
+    @PostMapping(value = "/register",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE)
     public RegisterResponse register(@RequestBody RegisterRequest request) {
 
         if (userService.findByUsername(request.getUsername()).isPresent()) {
@@ -53,7 +72,16 @@ public class AuthController {
         return new RegisterResponse("User registered successfully", savedUser.getUsername());
     }
 
-    @PostMapping("/login")
+    @Operation(summary = "Login user and return JWT")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Login successful",
+            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = LoginResponse.class))),
+        @ApiResponse(responseCode = "401", description = "Invalid credentials")
+    })
+    @PostMapping(value = "/login",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE)
     public LoginResponse login(@RequestBody LoginRequest request) {
         // autentificam utilizatorul (logica de autentificare va fi implementată în UserDetailsService)
         Authentication authentication = authenticationManager.authenticate(

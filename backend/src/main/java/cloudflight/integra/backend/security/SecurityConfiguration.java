@@ -54,8 +54,8 @@ public class SecurityConfiguration {
             // Dezactivam CSRF pentru ca folosim JWT (stateless, nu sesiuni)
             .csrf(AbstractHttpConfigurer::disable)
 
-            // Dezactivam CORS
-            .cors(AbstractHttpConfigurer::disable)
+            // Activam CORS cu configurarea custom
+            .cors(org.springframework.security.config.Customizer.withDefaults())
 
             // Configurare reguli de acces
             .authorizeHttpRequests(req -> req

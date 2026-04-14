@@ -15,22 +15,23 @@ export class HubStore {
   filteredHubs = signal<HubDto[]>([]);
   trendingHubs = signal<HubDto[]>([]);
 
-  loadHubs(): void {
+  loadHubs(query?: string): void {
     this.isLoading.set(true);
+    // in api am searchTerm, page, size, sort
+    this.hubController.getHubs(query, undefined, undefined, ['memberCount,desc']).subscribe({
+        next: (response: any) => {
+          const results = response?.content || [];
 
-    this.hubController.getAllHubs().subscribe({
-      next: (data) => {
-        this.hubs.set(data);
-        this.filteredHubs.set(data);
-        this.trendingHubs.set(
-          [...data]
-            .sort((first, second) => (second.memberCount ?? 0) - (first.memberCount ?? 0))
-            .slice(0, this.TRENDING_LIMIT)
-        );
-        this.isLoading.set(false);
-      },
+          // const sorted = [...results].sort((a, b) =>
+          //   (b.memberCount ?? 0) - (a.memberCount ?? 0)
+          // );
+
+          this.hubs.set(results);
+          this.filteredHubs.set(results);
+          this.isLoading.set(false);
+        },
       error: () => {
-        this.errorMessage.set('COULD NOT LOAD HUBS. PLEASE TRY AGAIN!');
+        this.errorMessage.set('ERROR IN LOADING HUBS, PLEASE TRY AGAIN!');
         this.isLoading.set(false);
       }
     });
@@ -67,15 +68,8 @@ export class HubStore {
   }
 
   filterHubs(query: string): void {
-    const normalizedQuery = query.toLowerCase().trim();
-    this.filteredHubs.set(
-      normalizedQuery
-        ? this.hubs().filter(hubDto =>
-          hubDto.name?.toLowerCase().includes(normalizedQuery) ||
-          hubDto.description?.toLowerCase().includes(normalizedQuery)
-        )
-        : [...this.hubs()]
-    );
+    this.loadHubs(query.trim());
+
   }
 
   constructor() {}

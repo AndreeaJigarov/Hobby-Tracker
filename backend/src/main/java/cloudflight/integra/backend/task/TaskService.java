@@ -36,6 +36,7 @@ public class TaskService {
             .orElseThrow(() -> new RuntimeException("Task with id " + id + " not found."));
     }
 
+    // update existing task
     public Task update(Long id, Task taskUpdate) {
         Task existing = getById(id);
         ensureTaskIsNotDone(existing);
