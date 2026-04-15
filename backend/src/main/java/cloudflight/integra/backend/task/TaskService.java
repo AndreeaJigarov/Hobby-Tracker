@@ -38,19 +38,23 @@ public class TaskService {
 
     // update existing task
     public Task update(Long id, Task taskUpdate) {
-        // get existing task by id
         Task existing = getById(id);
+        ensureTaskIsNotDone(existing);
 
-        // update fields if they are not null, otherwise keep existing values
+        // Verificăm fiecare câmp: dacă e null în update, păstrăm ce aveam deja (existing)
         if (taskUpdate.getTitle() != null) {
             existing.setTitle(taskUpdate.getTitle());
         }
+
         if (taskUpdate.getDescription() != null) {
             existing.setDescription(taskUpdate.getDescription());
         }
+
         if (taskUpdate.getCategory() != null) {
             existing.setCategory(taskUpdate.getCategory());
         }
+
+        // Dacă metoda update permite și schimbarea statusului, aplicăm aceeași logică:
         if (taskUpdate.getStatus() != null) {
             existing.setStatus(taskUpdate.getStatus());
         }
@@ -58,11 +62,23 @@ public class TaskService {
         return taskRepository.save(existing);
     }
 
-    //  delete function
+    public Task updateStatus(Long id, TaskStatus newStatus) {
+        Task existing = getById(id);
+        ensureTaskIsNotDone(existing);
+        existing.setStatus(newStatus);
+        return taskRepository.save(existing);
+    }
+
     public void delete(Long id) {
-        if (!taskRepository.existsById(id)) {
-            throw new RuntimeException("Task with id " + id + " not found.");
+        Task existing = getById(id);
+        ensureTaskIsNotDone(existing);
+
+        taskRepository.delete(existing);
+    }
+
+    private void ensureTaskIsNotDone(Task task) {
+        if (TaskStatus.DONE.equals(task.getStatus())) {
+            throw new IllegalStateException("Tasks marked as DONE cannot be modified.");
         }
-        taskRepository.deleteById(id);
     }
 }
