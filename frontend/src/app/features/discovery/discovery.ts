@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { HubStore } from './hub-store.service';
+import { UserStore } from '../register/user-store.service';
 import {Router} from '@angular/router';
 
 @Component({
@@ -20,6 +21,7 @@ import {Router} from '@angular/router';
 })
 export class Discovery implements OnInit {
   protected hubStore = inject(HubStore);
+  protected userStore = inject(UserStore);
   private router = inject(Router);
 
   searchControl = new FormControl('');

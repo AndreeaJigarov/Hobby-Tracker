@@ -49,6 +49,10 @@ export class UserStore{
     });
   }
 
+  logout(): void {
+    localStorage.removeItem('token');
+    this.router.navigate(['/login']);
+}
   //verifica daca userul e logat si token-ul e valid
   isLoggedIn(): boolean {
     const token = localStorage.getItem('token');
