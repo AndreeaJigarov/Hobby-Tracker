@@ -1,5 +1,6 @@
 package cloudflight.integra.backend.task;
 
+import cloudflight.integra.backend.task.model.HeatmapEntry;
 import cloudflight.integra.backend.task.model.Task;
 import cloudflight.integra.backend.task.model.TaskStatus;
 import org.springframework.stereotype.Service;
@@ -80,5 +81,11 @@ public class TaskService {
         if (TaskStatus.DONE.equals(task.getStatus())) {
             throw new IllegalStateException("Tasks marked as DONE cannot be modified.");
         }
+    }
+
+    @Transactional(readOnly = true)
+    public List<HeatmapEntry> getHeatmapData() {
+        java.time.LocalDateTime oneYearAgo = java.time.LocalDateTime.now().minusDays(365);
+        return taskRepository.getCompletionStats(oneYearAgo);
     }
 }

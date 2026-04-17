@@ -1,5 +1,6 @@
 package cloudflight.integra.backend.task;
 
+import cloudflight.integra.backend.task.model.HeatmapEntryDto;
 import cloudflight.integra.backend.task.model.TaskDto;
 import cloudflight.integra.backend.task.model.TaskStatus;
 import org.springframework.http.MediaType;
@@ -54,5 +55,13 @@ public class TaskController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         taskService.delete(id);
+    }
+
+    @GetMapping("/heatmap")
+    public List<HeatmapEntryDto> getHeatmap() {
+        return taskService.getHeatmapData()
+            .stream()
+            .map(taskMapper::toDto)
+            .collect(Collectors.toList());
     }
 }

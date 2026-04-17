@@ -1,9 +1,12 @@
 package cloudflight.integra.backend.task;
 
+import cloudflight.integra.backend.task.model.HeatmapEntry;
+import cloudflight.integra.backend.task.model.HeatmapEntryDto;
 import cloudflight.integra.backend.task.model.Task;
 import cloudflight.integra.backend.task.model.TaskDto;
-import org.springframework.stereotype.Component;
 import cloudflight.integra.backend.task.model.TaskStatus;
+import org.springframework.stereotype.Component;
+
 @Component
 public class TaskMapper {
 
@@ -25,4 +28,9 @@ public class TaskMapper {
         task.setStatus(dto.status() != null ? dto.status() : TaskStatus.TODO);
         return task;
     }
+
+    public HeatmapEntryDto toDto(HeatmapEntry entry) {
+        return new HeatmapEntryDto(entry.date(), entry.count());
+    }
 }
+

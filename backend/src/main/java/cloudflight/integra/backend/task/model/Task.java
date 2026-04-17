@@ -27,6 +27,9 @@ public class Task {
     @Column(nullable = false, columnDefinition = "task_status")
     private TaskStatus status;
 
+    @Column
+    private java.time.LocalDateTime completedAt;
+
     public Task() {}
 
     public Long getId() {
@@ -66,6 +69,19 @@ public class Task {
     }
 
     public void setStatus(TaskStatus status) {
+        if (status == TaskStatus.DONE && this.status != TaskStatus.DONE) {
+            this.completedAt = java.time.LocalDateTime.now();
+        } else if (status != TaskStatus.DONE) {
+            this.completedAt = null; // Reset if moved back to In Progress
+        }
         this.status = status;
+    }
+
+    public java.time.LocalDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(java.time.LocalDateTime completedAt) {
+        this.completedAt = completedAt;
     }
 }
