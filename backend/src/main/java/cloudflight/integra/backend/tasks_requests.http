@@ -83,3 +83,23 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlc
 ### 10 DELETE task
 DELETE http://localhost:8080/api/tasks/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzQyNzIyNjgsImV4cCI6MTc3NDM1ODY2OH0.mPgsBZ9Sqz9CY4fitEnuoDDIqaIUFGv6FeLFSTpkrtQ
+
+
+### Create task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer <your_fresh_token>
+
+{
+    "title": "Test heatmap task",
+    "description": "Test",
+    "category": "Personal",
+    "status": "TODO"
+}
+
+### Mark it as DONE (use the id from the response above)
+PATCH http://localhost:8080/api/tasks/1/status
+Content-Type: application/json
+Authorization: Bearer <your_fresh_token>
+
+"DONE"

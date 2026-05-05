@@ -1,0 +1,21 @@
+<div class="heatmap-wrapper">
+  <h1 class="heatmap-title">Activity Heatmap</h1>
+  @if (isLoading()) {
+    <p>Loading heatmap...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else {
+    <div class="heatmap-grid">
+      @for (week of weeks; track $index) {
+        <div class="week-column">
+          @for (cell of week; track cell.date) {
+            <div
+              class="cell {{ cell.colorClass }}"
+              [title]="cell.date + ': ' + cell.count + ' tasks completed'"
+            ></div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

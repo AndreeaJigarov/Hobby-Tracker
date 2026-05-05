@@ -6,6 +6,7 @@ import {Tasks} from './features/tasks/tasks';
 import {Connections} from './features/connections/connections';
 
 import { authGuard } from './features/auth/auth.guard';
+import { Heatmap } from './features/heatmap/heatmap';
 
 export const routes: Routes = [
   {
@@ -30,6 +31,9 @@ export const routes: Routes = [
     component: Discovery
   },
   {
+    path: 'heatmap',
+    component: Heatmap
+  }
     path: 'connections',
     canActivate: [authGuard],
     component: Connections,
