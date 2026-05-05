@@ -1,0 +1,39 @@
+:host ::ng-deep .p-inputtext:enabled:focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 none;
+}
+
+input, button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+:host ::ng-deep .p-inputtext {
+  padding: 0.75rem 1rem !important;
+  font-family: inherit;
+}
+
+small {
+  display: block;
+  margin-top: 0.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 220px 1fr !important; }
+  aside:last-child { display: none; }
+}
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr !important; }
+  aside { display: none; }
+  nav {
+    padding: 0.75rem 1rem !important;
+    gap: 0.75rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo-text { display: none; }
+}
+

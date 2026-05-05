@@ -1,6 +1,11 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
+  // public auth endpoints should not receive Authorization header
+  if (request.url.includes('/auth/login') || request.url.includes('/auth/register')) {
+    return next(request);
+  }
+
   // check local storage for token
   const token = localStorage.getItem('token');
 

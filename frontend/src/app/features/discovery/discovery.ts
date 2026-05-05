@@ -44,4 +44,8 @@ export class Discovery implements OnInit {
   onSearch(): void {
     this.hubStore.filterHubs(this.searchControl.value ?? '');
   }
+
+  navigateToConnections(): void {
+    this.router.navigate(['/connections']);
+  }
 }

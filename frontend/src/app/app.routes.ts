@@ -3,6 +3,7 @@ import {Register} from './features/register/register';
 import {Login} from './features/login/login';
 import {Discovery} from './features/discovery/discovery';
 import {Tasks} from './features/tasks/tasks';
+import {Connections} from './features/connections/connections';
 
 import { authGuard } from './features/auth/auth.guard';
 
@@ -27,6 +28,11 @@ export const routes: Routes = [
   {
     path: 'discovery',
     component: Discovery
+  },
+  {
+    path: 'connections',
+    canActivate: [authGuard],
+    component: Connections,
   },
 
 ];

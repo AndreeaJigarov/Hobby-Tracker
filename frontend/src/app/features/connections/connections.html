@@ -1,0 +1,153 @@
+<div class="min-h-screen bg-slate-50">
+
+  <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 px-6 py-3
+      grid items-center shadow-sm"
+        style="grid-template-columns: auto 1fr auto; gap: 1.5rem;">
+
+    <div class="flex items-center gap-2">
+      <img src="/hobbytracker-logo.png" alt="HobbyTracker Logo" class="h-8 w-auto">
+      <span class="nav-logo-text text-lg font-black text-emerald-600 tracking-widest uppercase">
+        Hobby Tracker
+      </span>
+    </div>
+
+
+    <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden
+      focus-within:border-emerald-500 focus-within:ring-2
+      focus-within:ring-emerald-500/20 transition-all min-w-0 w-full">
+      <input
+        type="text"
+        [formControl]="searchControl"
+        placeholder="Search users..."
+        class="flex-1 min-w-0 px-4 py-3 text-sm text-slate-700
+          outline-none border-none bg-transparent placeholder:text-slate-400"
+      />
+      <button
+        (click)="onSearch()"
+        class="shrink-0 w-12 min-h-[48px] bg-emerald-500 hover:bg-emerald-600
+          transition-colors duration-200 cursor-pointer
+          border-none outline-none flex items-center justify-center"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+              viewBox="0 0 24 24" fill="none" stroke="white"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        (click)="navigateToDiscovery()"
+        class="px-4 py-2 text-sm font-bold text-slate-500 hover:text-emerald-600
+          bg-slate-50 hover:bg-emerald-50 rounded-xl transition-all duration-200 cursor-pointer border-none"
+      >
+        Discovery
+      </button>
+      <div class="text-right text-sm font-semibold text-slate-500 whitespace-nowrap">
+        🪙 <span class="text-emerald-600 font-black">{{ tokenCount }}</span> Tokens
+      </div>
+      <button
+        type="button"
+        (click)="userStore.logout()"
+        class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-500 hover:text-red-500
+          bg-slate-50 hover:bg-red-50 rounded-xl transition-all duration-200 cursor-pointer border-none"
+      >
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 py-8
+    grid grid-cols-[260px_1fr_260px] gap-6 items-start">
+
+    <aside class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xl sticky top-20">
+      <h3 class="text-xs font-black uppercase tracking-widest text-slate-400
+        mb-4 pb-3 border-b border-slate-100">My Network</h3>
+
+      <p class="text-sm font-semibold text-slate-600 mb-2">Connected Users</p>
+      <div class="text-4xl font-black text-emerald-600 mb-5">
+        {{ connectionStore.connectedUsers().length }}
+      </div>
+
+      <p class="text-sm font-semibold text-slate-600 mb-2">Total Users</p>
+      <div class="text-2xl font-black text-slate-600">
+        {{ connectionStore.users().length }}
+      </div>
+    </aside>
+
+    <main>
+      <div class="flex items-baseline justify-between mb-6">
+        <h1 class="text-3xl font-black text-emerald-600 tracking-widest uppercase">
+          Connections
+        </h1>
+        <span class="text-sm text-slate-400 font-medium">
+          {{ connectionStore.filteredUsers().length }} users
+        </span>
+      </div>
+
+      @if (connectionStore.isLoading()) {
+        <div class="flex justify-center py-16">
+          <p-progressSpinner />
+        </div>
+      }
+
+      @if (connectionStore.errorMessage()) {
+        <p class="text-red-500 text-sm text-center italic py-8">
+          {{ connectionStore.errorMessage() }}
+        </p>
+      }
+
+      @if (!connectionStore.isLoading() && connectionStore.filteredUsers().length === 0 && !connectionStore.errorMessage()) {
+        <p class="text-slate-400 text-sm text-center italic py-8">No users found.</p>
+      }
+
+      <div class="flex flex-col gap-4">
+        @for (user of connectionStore.filteredUsers(); track user.id) {
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6
+            flex items-center justify-between gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="font-black text-slate-700 text-lg">{{ user.username }}</div>
+              <div class="text-sm text-slate-400 mt-1 truncate">{{ user.email }}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <button
+                [disabled]="!user.id || connectionStore.isActionLoading(user.id)"
+                (click)="toggleConnection(user.id)"
+                class="px-4 py-2 rounded-full text-white transition-colors duration-200 border-none"
+                [ngClass]="connectionStore.isConnected(user.id ?? -1)
+                  ? 'bg-slate-500 hover:bg-slate-600'
+                  : 'bg-emerald-500 hover:bg-emerald-600'"
+              >
+                {{ connectionStore.isConnected(user.id ?? -1) ? 'Unfollow' : 'Follow' }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </main>
+
+    <aside class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xl sticky top-20">
+      <h3 class="text-xs font-black uppercase tracking-widest text-slate-400
+        mb-4 pb-3 border-b border-slate-100">Following</h3>
+
+      @if (connectionStore.connectedUsers().length === 0 && !connectionStore.isLoading()) {
+        <p class="text-xs text-slate-400 italic">You are not following anyone yet.</p>
+      }
+
+      @for (user of connectionStore.connectedUsers(); track user.id; let i = $index) {
+        <div class="flex items-center gap-3 py-3 border-b border-slate-100 last:border-0">
+          <span class="font-black text-emerald-500 w-6 text-sm">#{{ i + 1 }}</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-slate-700 truncate">{{ user.username }}</div>
+            <div class="text-xs text-slate-400 truncate">{{ user.email }}</div>
+          </div>
+        </div>
+      }
+    </aside>
+
+  </div>
+</div>
+
