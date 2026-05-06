@@ -36,8 +36,7 @@ export class Discovery implements OnInit {
 
   navigateToHub(id: number | undefined): void {
     if (id) {
-      this.router.navigate(['/hubs' ], { queryParams: { id } });
-      console.log('Navigam catre hub-ul:', id);
+      this.router.navigate(['/hub', id]);
     }
   }
 

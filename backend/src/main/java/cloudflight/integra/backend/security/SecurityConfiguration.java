@@ -29,7 +29,7 @@ public class SecurityConfiguration {
         "/auth/**",  // toate endpoint-urile din auth sunt publice (register, login)
         "/test/**",  // endpoint-ul de test este public
         "/error",// endpoint-ul pentru error pentru debugging
-        "/v3/api-docs.yaml", // endpoint-urile pentru OpenAPI
+        "/v3/api-docs/**", // endpoint-urile pentru OpenAPI
     };
 
 

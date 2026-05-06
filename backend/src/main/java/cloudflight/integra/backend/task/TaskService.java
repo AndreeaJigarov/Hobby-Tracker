@@ -1,5 +1,6 @@
 package cloudflight.integra.backend.task;
 
+import cloudflight.integra.backend.post.PostService;
 import cloudflight.integra.backend.task.model.HeatmapEntry;
 import cloudflight.integra.backend.task.model.Task;
 import cloudflight.integra.backend.task.model.TaskStatus;
@@ -13,9 +14,11 @@ import java.util.List;
 public class TaskService {
 
     private final TaskRepository taskRepository;
+    private final PostService postService;
 
-    public TaskService(TaskRepository taskRepository) {
+    public TaskService(TaskRepository taskRepository, PostService postService) {
         this.taskRepository = taskRepository;
+        this.postService = postService;
     }
 
     @Transactional(readOnly = true)
@@ -37,27 +40,49 @@ public class TaskService {
             .orElseThrow(() -> new RuntimeException("Task with id " + id + " not found."));
     }
 
+    private void ensureTaskIsNotDone(Task task) {
+        if (TaskStatus.DONE.equals(task.getStatus())) {
+            throw new IllegalStateException("Tasks marked as DONE cannot be modified.");
+        }
+    }
+
     // update existing task
     public Task update(Long id, Task taskUpdate) {
         Task existing = getById(id);
         ensureTaskIsNotDone(existing);
 
-        // Verificăm fiecare câmp: dacă e null în update, păstrăm ce aveam deja (existing)
+        TaskStatus oldStatus = existing.getStatus();
+
+        if (taskUpdate.getHubId() != null) {
+            existing.setHubId(taskUpdate.getHubId());
+        }
+        if (taskUpdate.getUserId() != null) {
+            existing.setUserId(taskUpdate.getUserId());
+        }
         if (taskUpdate.getTitle() != null) {
             existing.setTitle(taskUpdate.getTitle());
         }
-
         if (taskUpdate.getDescription() != null) {
             existing.setDescription(taskUpdate.getDescription());
         }
-
         if (taskUpdate.getCategory() != null) {
             existing.setCategory(taskUpdate.getCategory());
         }
 
-        // Dacă metoda update permite și schimbarea statusului, aplicăm aceeași logică:
         if (taskUpdate.getStatus() != null) {
             existing.setStatus(taskUpdate.getStatus());
+
+            if (existing.getStatus() == TaskStatus.DONE && oldStatus != TaskStatus.DONE) {
+                if (existing.getHubId() != null && existing.getUserId() != null) {
+                    String postContent = "Am finalizat task-ul: " + existing.getTitle() +
+                        " din categoria " + existing.getCategory();
+                    postService.createPost(
+                        existing.getHubId(),
+                        postContent,
+                        existing.getUserId()
+                    );
+                }
+            }
         }
 
         return taskRepository.save(existing);
@@ -73,14 +98,7 @@ public class TaskService {
     public void delete(Long id) {
         Task existing = getById(id);
         ensureTaskIsNotDone(existing);
-
         taskRepository.delete(existing);
-    }
-
-    private void ensureTaskIsNotDone(Task task) {
-        if (TaskStatus.DONE.equals(task.getStatus())) {
-            throw new IllegalStateException("Tasks marked as DONE cannot be modified.");
-        }
     }
 
     @Transactional(readOnly = true)

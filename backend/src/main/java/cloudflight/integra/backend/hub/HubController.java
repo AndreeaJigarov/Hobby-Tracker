@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
 
+
 @RestController
 @RequestMapping(value = "/api/hubs", produces = MediaType.APPLICATION_JSON_VALUE)
 public class HubController {

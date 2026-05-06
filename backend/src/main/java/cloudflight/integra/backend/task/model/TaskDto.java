@@ -5,5 +5,7 @@ public record TaskDto(
     String title,
     String description,
     String category,
-    TaskStatus status
+    TaskStatus status,
+    Long hubId,
+    Long userId
 ) {}

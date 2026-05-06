@@ -16,7 +16,9 @@ public class TaskMapper {
             task.getTitle(),
             task.getDescription(),
             task.getCategory(),
-            task.getStatus()
+            task.getStatus(),
+            task.getHubId(),
+            task.getUserId()
         );
     }
 
@@ -26,6 +28,8 @@ public class TaskMapper {
         task.setDescription(dto.description());
         task.setCategory(dto.category());
         task.setStatus(dto.status() != null ? dto.status() : TaskStatus.TODO);
+        task.setHubId(dto.hubId());
+        task.setUserId(dto.userId());
         return task;
     }
 

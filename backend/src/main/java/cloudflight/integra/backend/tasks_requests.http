@@ -27,10 +27,47 @@ POST http://localhost:8080/api/tasks
 Content-Type: application/json
 Authorization: Bearer <token>
 
+
 {
     "title": "Test task",
     "description": "Task creat din IntelliJ",
     "category": "Personal"
+}
+
+
+###POST a hub
+POST http://localhost:8080/api/api/hubs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYzNjc4NzAsImV4cCI6MTc3NjQ1NDI3MH0.06HbIvlqnwBaIqmCQAjMkUVI_XViNpIK7APlSRcajcs
+
+{
+    "name": "Hub Test",
+    "description": "Un hub pentru testare"
+}
+
+###POST another task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYzNjc4NzAsImV4cCI6MTc3NjQ1NDI3MH0.06HbIvlqnwBaIqmCQAjMkUVI_XViNpIK7APlSRcajcs
+
+{
+    "title": "Integrare Completa",
+    "description": "Testam declansarea postarii automate",
+    "category": "Backend",
+    "status": "TODO",
+    "hubId": 1,
+    "userId": 1
+}
+
+
+###PUT change the status of the task
+
+PUT http://localhost:8080/api/tasks/9
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYzNjc4NzAsImV4cCI6MTc3NjQ1NDI3MH0.06HbIvlqnwBaIqmCQAjMkUVI_XViNpIK7APlSRcajcs
+
+{
+    "status": "DONE"
 }
 
 ### 5 POST task

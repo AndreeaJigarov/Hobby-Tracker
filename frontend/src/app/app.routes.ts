@@ -2,8 +2,8 @@ import {Routes} from '@angular/router';
 import {Register} from './features/register/register';
 import {Login} from './features/login/login';
 import {Discovery} from './features/discovery/discovery';
-import {Tasks} from './features/tasks/tasks';
-import {Connections} from './features/connections/connections';
+import {Tasks} from './features/tasks/tasks'
+import {HubDetails} from './features/hub/hub-details/hub-details';
 
 import { authGuard } from './features/auth/auth.guard';
 import { Heatmap } from './features/heatmap/heatmap';
@@ -30,13 +30,6 @@ export const routes: Routes = [
     path: 'discovery',
     component: Discovery
   },
-  {
-    path: 'heatmap',
-    component: Heatmap
-  }
-    path: 'connections',
-    canActivate: [authGuard],
-    component: Connections,
-  },
+  { path: 'hub/:hubId', component: HubDetails },
 
 ];

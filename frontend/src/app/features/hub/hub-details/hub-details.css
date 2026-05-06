@@ -1,0 +1,25 @@
+input, button, a, textarea {
+  transition: all 0.2s ease-in-out;
+}
+
+textarea {
+  font-family: inherit;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 220px 1fr !important; }
+  aside:last-child { display: none; }
+}
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr !important; }
+  aside { display: none; }
+  nav {
+    padding: 0.75rem 1rem !important;
+    gap: 0.75rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo-text { display: none; }
+}

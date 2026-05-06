@@ -140,9 +140,9 @@
               </div>
               <div class="text-xs text-slate-400 font-medium">members</div>
               <button
-                (click)="hub.isMember ? hubStore.leaveHub(hub) : hubStore.joinHub(hub)"
+                (click)="$event.stopPropagation(); hub.isMember ? hubStore.leaveHub(hub) : hubStore.joinHub(hub)"
                 class="px-4 py-2 rounded-full bg-emerald-500 text-white
-                  hover:bg-emerald-600 transition-colors duration-200">
+                hover:bg-emerald-600 transition-colors duration-200">
                 {{ hub.isMember ? 'Leave' : 'Join' }}
               </button>
             </div>

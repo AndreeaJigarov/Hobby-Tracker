@@ -49,16 +49,33 @@ Content-Type: application/json
 
 POST http://localhost:8080/api/hubs
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzUzMzA0ODEsImV4cCI6MTc3NTQxNjg4MX0.zF79EGJjxRuY-s_Gbr6DWUWYJrMVtzgZaojDQtj7a_8 //token from login response
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYxNjUyMjQsImV4cCI6MTc3NjI1MTYyNH0.Xng7zZaabDTXTk5c_hQ78oKwsv_xnPz_BQ0Vp3Ys4BE
 
 {
     "name": "SportClub",
     "description": "hello",
     "icon": "trophy"
 }
+
 ###
-GET http://localhost:8080/api/hubs
+POST http://localhost:8080/api/api/hubs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYxNjYzMjgsImV4cCI6MTc3NjI1MjcyOH0.sSwlVGwxvKF6dKMwdOMx8YBJw_6yL0oV2C014Km2_Wk
+
+{
+    "name": "Gaming Central",
+    "description": "gaming",
+    "icon": "gamepad",
+    "memberCount": 0,
+    "isMember": false
+}
+
 ###
+GET http://localhost:8080/api/api/hubs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NzYxNjYzMjgsImV4cCI6MTc3NjI1MjcyOH0.sSwlVGwxvKF6dKMwdOMx8YBJw_6yL0oV2C014Km2_Wk
+###
+
+
 GET http://localhost:8080/api/hubs/1
 ###
 PUT http://localhost:8080/api/hubs/1
